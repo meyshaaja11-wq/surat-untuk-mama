@@ -5,65 +5,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Untuk Mama ♡</title>
-<style>
-* {box-sizing:border-box}
-body {
- margin:0;
- min-height:100vh;
- background:linear-gradient(135deg,#fbe8e8,#fff5ed,#f6dce4);
- font-family:Georgia,serif;
- color:#875665;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:25px 15px;
-}
-.card {
- background:#fffaf5;
- border:1px solid #e9c9ce;
- border-radius:22px;
- padding:32px 23px;
- max-width:420px;
- width:100%;
- text-align:center;
- box-shadow:0 10px 35px #b98a8a30;
-}
-.flower {font-size:35px;letter-spacing:8px}
-h1 {font-size:34px;color:#b66f82;margin:20px 0 8px}
-.subtitle {font-style:italic;font-size:15px}
-.line {border-top:1px solid #e8c6cd;margin:24px 0}
-button {
- background:#c77f91;color:white;
- border:0;border-radius:30px;
- padding:13px 24px;font-size:15px;
- font-family:Georgia,serif;
- cursor:pointer;
-}
-.letter {
- display:none;text-align:left;
- line-height:1.9;font-size:15px;
- margin-top:25px;
-}
-.letter.show {display:block}
-.sign {text-align:center;font-style:italic}
-.heart {color:#cf8297;font-size:23px}
 
-/* Animasi bunga dan hati */
+<style>
+* { box-sizing: border-box; }
+
 body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#fbe4e9,#fff5ed,#f7dce6);
+  font-family: Georgia,serif;
+  color: #875665;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
   overflow-x: hidden;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  background: #fffaf5;
+  border: 1px solid #e9c9ce;
+  border-radius: 24px;
+  padding: 32px 23px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 35px #b98a8a30;
+}
+
+.flower {
+  font-size: 30px;
+  letter-spacing: 7px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #b66f82;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 3px #f5c4d0; }
+  to { text-shadow: 0 0 18px #e99bb2; }
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 15px;
+}
+
+.line {
+  border-top: 1px solid #e8c6cd;
+  margin: 24px 0;
+}
+
+button {
+  background: #c77f91;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 23px;
+  font-size: 15px;
+  font-family: Georgia,serif;
+  cursor: pointer;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 25px;
+}
+
+.letter.show {
+  display: block;
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sign {
+  text-align: center;
+  font-style: italic;
+  margin-top: 25px;
+  color: #b66f82;
+}
+
+.heart {
+  color: #cf8297;
+  font-size: 23px;
+  letter-spacing: 5px;
 }
 
 .falling {
   position: fixed;
-  top: -30px;
-  z-index: 10;
+  top: -40px;
+  z-index: 5;
   pointer-events: none;
   animation: fall linear forwards;
 }
 
 @keyframes fall {
   0% {
-    transform: translateY(-30px) rotate(0deg);
+    transform: translateY(-40px) rotate(0deg);
     opacity: 0;
   }
   10% { opacity: 1; }
@@ -72,102 +128,90 @@ body {
     opacity: 0;
   }
 }
-
-/* Judul berkilau */
-h1 {
-  animation: glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 3px #f5c4d0; }
-  to { text-shadow: 0 0 15px #e99bb2; }
-}
-
-/* Surat muncul lembut */
-.letter.show {
-  animation: appear 1.2s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 </style>
 </head>
+
 <body>
+
 <div class="card">
-<div class="flower">🌷 🌸 🌷</div>
-<h1>Happy Mother's Day</h1>
-<div class="subtitle">To my dearest Mama ♡</div>
-<div class="line"></div>
-<p>A little letter, made with lots of love.</p>
-<button onclick="document.getElementById('letter').classList.toggle('show')">
-Buka surat untuk Mama ♡
-</button>
+  <div class="flower">🌷 🌸 🌷</div>
 
-<div class="letter" id="letter">
-<p>Untuk Mama tersayang,</p>
+  <h1>Happy Mother's Day</h1>
+  <div class="subtitle">To My Dearest Mama ♡</div>
 
-<p>
-Terima kasih sudah menjadi rumah paling nyaman
-dalam hidupku. Terima kasih untuk setiap doa,
-perhatian, pengorbanan, dan kasih sayang yang
-mungkin tidak akan pernah bisa aku balas sepenuhnya.
-</p>
+  <div class="line"></div>
 
-<p>
-Maaf kalau selama ini aku masih sering membuat
-Mama kesal, belum selalu menjadi anak yang baik,
-dan terkadang lupa mengungkapkan betapa
-berartinya Mama dalam hidupku.
-</p>
+  <p>A little letter, made with lots of love.</p>
 
-<p>
-Aku mungkin tidak selalu mengatakan sayang,
-tetapi jauh di dalam hatiku, aku selalu bersyukur
-karena Tuhan memilih Mama untuk menjadi
-perempuan yang melahirkanku dan membesarkanku.
-</p>
+  <button onclick="openLetter()">
+    💌 Buka surat untuk Mama
+  </button>
 
-<p>
-Semoga Mama selalu diberikan kesehatan,
-kebahagiaan, umur panjang, dan hari-hari yang
-dipenuhi hal-hal baik. Aku ingin melihat Mama
-tersenyum lebih sering dan tidak terlalu lelah
-memikirkan banyak hal.
-</p>
+  <div class="letter" id="letter">
 
-<p>
-Kalau suatu hari aku berhasil meraih semua
-impianku, salah satu orang yang paling ingin
-aku bahagiakan adalah Mama.
-</p>
+    <p>Untuk Mama tersayang,</p>
 
-<p>
-Terima kasih sudah menjadi Mama terbaik
-versi hidupku. Aku sayang Mama,
-lebih dari yang bisa dijelaskan oleh kata-kata.
-</p>
+    <p>
+      Terima kasih sudah menjadi rumah paling nyaman
+      dalam hidup Kakak. Terima kasih untuk setiap doa,
+      perhatian, pengorbanan, dan kasih sayang yang
+      mungkin tidak akan pernah bisa Kakak balas sepenuhnya.
+    </p>
 
-<div class="sign">
-<p>With all my love,</p>
-<p>Dari anakmu, Meysha ♡.</p>
-<div class="heart">♥ ♥ ♥</div>
+    <p>
+      Maaf kalau selama ini Kakak masih sering membuat
+      Mama kesal, belum selalu menjadi anak yang baik,
+      dan terkadang lupa mengungkapkan betapa
+      berartinya Mama dalam hidup Kakak.
+    </p>
+
+    <p>
+      Kakak mungkin tidak selalu mengatakan sayang,
+      tetapi jauh di dalam hati Kakak, Kakak selalu
+      bersyukur karena Tuhan memilih Mama untuk menjadi
+      perempuan yang melahirkan dan membesarkan Kakak.
+    </p>
+
+    <p>
+      Semoga Mama selalu diberikan kesehatan,
+      kebahagiaan, umur panjang, dan hari-hari yang
+      dipenuhi hal-hal baik. Kakak ingin melihat Mama
+      tersenyum lebih sering dan tidak terlalu lelah
+      memikirkan banyak hal.
+    </p>
+
+    <p>
+      Kalau suatu hari Kakak berhasil meraih semua
+      impian Kakak, salah satu orang yang paling ingin
+      Kakak bahagiakan adalah Mama.
+    </p>
+
+    <p>
+      Terima kasih sudah menjadi Mama terbaik
+      dalam hidup Kakak. Kakak sayang Mama,
+      lebih dari yang bisa dijelaskan oleh kata-kata.
+    </p>
+
+    <div class="sign">
+      <p>With all my love,</p>
+      <p>Dari anakmu,</p>
+      <p><strong>Meysha ♡</strong></p>
+      <div class="heart">♥ ♥ ♥</div>
+    </div>
+
+  </div>
+
+  <div class="line"></div>
+  <div class="subtitle">Made with love, just for Mama ♡</div>
+  <div class="flower">🌸</div>
 </div>
-</div>
-<div class="line"></div>
-<div class="subtitle">Made with love, just for Mama ♡</div>
-<div class="flower">🌸</div>
-</div>
- 
+
 <script>
-const decorations = ["🌸", "🌷", "♡", "💗", "✨"];
+function openLetter() {
+  document.getElementById("letter").classList.toggle("show");
+}
+
+const decorations = ["🌸","🌷","♡","💗","✨"];
 
 function createFlower() {
   const flower = document.createElement("div");
@@ -176,38 +220,19 @@ function createFlower() {
     decorations[Math.floor(Math.random() * decorations.length)];
 
   flower.style.left = Math.random() * 100 + "vw";
-  flower.style.fontSize = (14 + Math.random() * 14) + "px";
-  flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+  flower.style.fontSize = (15 + Math.random() * 15) + "px";
+
+  const duration = 5 + Math.random() * 5;
+  flower.style.animationDuration = duration + "s";
 
   document.body.appendChild(flower);
 
-  setTimeout(() => flower.remove(), 10000);
+  setTimeout(() => flower.remove(), duration * 1000);
 }
 
-setInterval(createFlower, 500);
+setInterval(createFlower, 400);
 </script>
- <script>
-const decorations = ["🌸", "🌷", "♡", "💗", "✨"];
 
-function createFlower() {
-  const flower = document.createElement("div");
-  flower.className = "falling";
-  flower.textContent =
-    decorations[Math.floor(Math.random() * decorations.length)];
-  flower.style.left = Math.random() * 100 + "vw";
-  flower.style.fontSize = "22px";
-  flower.style.animationDuration = "6s";
-  document.body.appendChild(flower);
-  setTimeout(() => flower.remove(), 6000);
-}
-
-setInterval(createFlower, 500);
- </script>
 </body>
 </html>
-<div class="sign">
-<p>With all my love,</p>
-<p>Dari anakmu,</p>
-<p>Meysha ♡</p>
-<div class="heart">♥ ♥ ♥</div>
-</div>
+  
