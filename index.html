@@ -186,6 +186,23 @@ function createFlower() {
 
 setInterval(createFlower, 500);
 </script>
+ <script>
+const decorations = ["🌸", "🌷", "♡", "💗", "✨"];
+
+function createFlower() {
+  const flower = document.createElement("div");
+  flower.className = "falling";
+  flower.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.fontSize = "22px";
+  flower.style.animationDuration = "6s";
+  document.body.appendChild(flower);
+  setTimeout(() => flower.remove(), 6000);
+}
+
+setInterval(createFlower, 500);
+ </script>
 </body>
 </html>
 <div class="sign">
