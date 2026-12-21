@@ -47,6 +47,57 @@ button {
 .letter.show {display:block}
 .sign {text-align:center;font-style:italic}
 .heart {color:#cf8297;font-size:23px}
+
+/* Animasi bunga dan hati */
+body {
+  overflow-x: hidden;
+}
+
+.falling {
+  position: fixed;
+  top: -30px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Judul berkilau */
+h1 {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 3px #f5c4d0; }
+  to { text-shadow: 0 0 15px #e99bb2; }
+}
+
+/* Surat muncul lembut */
+.letter.show {
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
 <body>
@@ -114,6 +165,32 @@ lebih dari yang bisa dijelaskan oleh kata-kata.
 <div class="subtitle">Made with love, just for Mama ♡</div>
 <div class="flower">🌸</div>
 </div>
+ 
+<script>
+const decorations = ["🌸", "🌷", "♡", "💗", "✨"];
+
+function createFlower() {
+  const flower = document.createElement("div");
+  flower.className = "falling";
+  flower.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.fontSize = (14 + Math.random() * 14) + "px";
+  flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 10000);
+}
+
+setInterval(createFlower, 500);
+</script>
 </body>
 </html>
-
+<div class="sign">
+<p>With all my love,</p>
+<p>Dari anakmu,</p>
+<p>Meysha ♡</p>
+<div class="heart">♥ ♥ ♥</div>
+</div>
